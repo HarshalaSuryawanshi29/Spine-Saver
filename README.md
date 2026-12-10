@@ -2,11 +2,37 @@
 
 Spine-Saver is a posture-monitoring system that combines an ESP8266 sensor node, a Python real-time posture engine, and a React dashboard for live monitoring and alerts.
 
+## Why I built this
+
+I built Spine-Saver to make poor posture easier to notice while it is happening. It turns live sensor readings into posture predictions and dashboard alerts so users can respond in the moment.
+
+## Features
+
+- Receives live sensor readings over UDP and classifies posture as Upright, Slouched, or Asymmetric Leaning.
+- Shows connection status, current posture, session time, reading counts, posture breakdown, pitch and roll, and recent predictions.
+- Tracks sustained poor posture and can show a browser alert with sound and optional hardware vibration or buzzer feedback.
+- Provides controls to pause or resume tracking, reset a session, calibrate, and generate a session report.
+- Includes light and dark dashboard themes.
+
+## ML Approach
+
+The pipeline trains two scaled classifiers: an RBF-kernel SVM and a distance-weighted KNN model with 7 neighbors. It extracts the mean and population variance of each accelerometer and gyroscope axis over rolling windows, giving 12 features from the six sensor channels.
+
+With the default label mode, training derives posture labels from accelerometer tilt: pitch above 20° is Slouched, absolute roll above 15° is Asymmetric Leaning (this rule takes precedence), and otherwise the label is Upright. At runtime, predictions are combined with a calibrated, baseline-relative pitch and roll rule, then smoothed over recent predictions.
+
+<!-- TODO: Document the exact training inputs and configuration for a particular model run; the code does not pin one fixed training set. -->
+
+## Tech Stack
+
+Python, scikit-learn, pandas, NumPy, React, Vite, and JavaScript; ESP8266 and MPU6050 hardware.
+
 <!-- Project images -->
 
 | System Overview | Hardware / Wiring |
 |---:|:---|
 | ![System diagram](SYS_TRANSPERENT.png) | ![Hardware diagram](hardware.png) |
+
+**Dashboard screenshot:** _Add screenshot here._
 
 
 ## What Is Included
@@ -23,16 +49,16 @@ Spine-Saver is a posture-monitoring system that combines an ESP8266 sensor node,
 
 ## Quick Start
 
-From the repository root:
+From the repository root, run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\start_all.ps1
 ```
 
-This script starts:
+This starts:
 
-- the Python posture monitor from `Spine-Saver-ML/`
-- the Vite dashboard from `Dashboard/`
+- the Python posture monitor in `Spine-Saver-ML/`
+- the Vite dashboard in `Dashboard/`
 
 Default endpoints:
 
@@ -41,16 +67,16 @@ Default endpoints:
 
 ## Prerequisites
 
-- Windows with PowerShell
-- Python environment in `.venv` at the repo root, or `python` on `PATH`
-- Node.js and npm for the dashboard
-- ESP8266 + MPU6050 hardware if you want the live sensor stream
+- Windows and PowerShell
+- Python in `.venv` at the repo root, or `python` on `PATH`
+- Node.js and npm to run the dashboard
+- ESP8266 and MPU6050 hardware for the live sensor stream
 
 ## Folder Guide
 
-- [Spine-Saver-ML/README.md](Spine-Saver-ML/README.md) explains the Python runtime, data folders, and firmware sketch.
-- [Dashboard/README.md](Dashboard/README.md) explains the Vite app and its API connection.
-- [Dashboard/hardware.md](Dashboard/hardware.md) contains the ESP8266 wiring and firmware notes.
+- [Spine-Saver-ML/README.md](Spine-Saver-ML/README.md) covers the Python runtime, data folders, and firmware sketch.
+- [Dashboard/README.md](Dashboard/README.md) covers the Vite app and its API connection.
+- [Dashboard/hardware.md](Dashboard/hardware.md) has the ESP8266 wiring and firmware notes.
 
 ## Running Each Part Manually
 
@@ -77,10 +103,6 @@ npm run dev -- --host 0.0.0.0 --port 5173
 
 ## Troubleshooting
 
-- If `start_all.ps1` cannot find Python, confirm `.venv` exists or install Python system-wide.
-- If the dashboard does not open, verify that `npm install` completed successfully inside `Dashboard/`.
-- If no data appears in the UI, check the ESP8266 Wi-Fi settings and make sure UDP packets are reaching the machine running the Python process.
-
-## Notes
-
-If you rename or move folders again, update `start_all.ps1` so it can still resolve the Python app and dashboard automatically.
+- If `start_all.ps1` cannot find Python, check that `.venv` exists or install Python system-wide.
+- If the dashboard does not open, make sure `npm install` completed inside `Dashboard/`.
+- If the UI has no data, check the ESP8266 Wi-Fi settings and confirm UDP packets reach the machine running Python.
