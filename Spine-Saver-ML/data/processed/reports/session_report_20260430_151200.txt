@@ -1,0 +1,15 @@
+Spine-Saver Session Report
+========================================
+Generated at: 2026-04-30T15:12:00
+Session seconds: 0
+Total predictions: 0
+Good posture count: 0
+Needs correction count: 0
+
+Posture counts:
+- Upright: 0
+- Slouched: 0
+- Asymmetric Leaning: 0
+
+Recent history:
+- No predictions yet

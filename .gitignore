@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+node_modules/
+.env
+dist/
+Spine-Saver-ML/data/processed/realtime_models.pkl
+Spine-Saver-ML/data/raw/wisdm/WISDM-Dataset-2021/data/WISDM_ar_v1.1_raw.txt

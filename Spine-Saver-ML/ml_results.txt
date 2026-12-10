@@ -1,0 +1,55 @@
+﻿Using MPU directory: data\raw\mpu6050
+Using WISDM raw file: data\raw\wisdm\WISDM-Dataset-2021\data\WISDM_ar_v1.1_raw.txt
+Merged dataset shape: (1176466, 7)
+Class distribution:
+Posture_Label
+Asymmetric Leaning    975672
+Slouched              124439
+Upright                76355
+Name: count, dtype: int64
+
+Feature matrix shape after rolling windows: (47054, 12)
+
+========================================================================
+SVM RESULTS
+========================================================================
+Accuracy: 0.9965
+
+Classification Report:
+                    precision    recall  f1-score   support
+
+Asymmetric Leaning     0.9996    0.9962    0.9979      7805
+          Slouched     0.9707    1.0000    0.9851       995
+           Upright     1.0000    0.9951    0.9975       611
+
+          accuracy                         0.9965      9411
+         macro avg     0.9901    0.9971    0.9935      9411
+      weighted avg     0.9966    0.9965    0.9965      9411
+
+Confusion Matrix (rows=true, cols=pred):
+                    Asymmetric Leaning  Slouched  Upright
+Asymmetric Leaning                7775        30        0
+Slouched                             0       995        0
+Upright                              3         0      608
+
+========================================================================
+KNN RESULTS
+========================================================================
+Accuracy: 0.9988
+
+Classification Report:
+                    precision    recall  f1-score   support
+
+Asymmetric Leaning     0.9997    0.9988    0.9993      7805
+          Slouched     0.9920    1.0000    0.9960       995
+           Upright     0.9984    0.9967    0.9975       611
+
+          accuracy                         0.9988      9411
+         macro avg     0.9967    0.9985    0.9976      9411
+      weighted avg     0.9988    0.9988    0.9988      9411
+
+Confusion Matrix (rows=true, cols=pred):
+                    Asymmetric Leaning  Slouched  Upright
+Asymmetric Leaning                7796         8        1
+Slouched                             0       995        0
+Upright                              2         0      609

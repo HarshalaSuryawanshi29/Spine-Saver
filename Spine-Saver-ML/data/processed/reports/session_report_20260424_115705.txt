@@ -1,0 +1,29 @@
+Spine-Saver Session Report
+========================================
+Generated at: 2026-04-24T11:57:05
+Session seconds: 125
+Total predictions: 57
+Good posture count: 23
+Needs correction count: 34
+
+Posture counts:
+- Upright: 23
+- Slouched: 17
+- Asymmetric Leaning: 17
+
+Recent history:
+- 11:56:22: Slouched
+- 11:56:24: Slouched
+- 11:56:26: Slouched
+- 11:56:28: Upright
+- 11:56:30: Upright
+- 11:56:32: Upright
+- 11:56:34: Upright
+- 11:56:36: Upright
+- 11:56:38: Upright
+- 11:56:40: Upright
+- 11:56:42: Upright
+- 11:56:44: Upright
+- 11:56:46: Upright
+- 11:56:48: Upright
+- 11:56:50: Upright
