@@ -32,9 +32,6 @@ Python, scikit-learn, pandas, NumPy, React, Vite, and JavaScript; ESP8266 and MP
 |---:|:---|
 | ![System diagram](SYS_TRANSPERENT.png) | ![Hardware diagram](hardware.png) |
 
-**Dashboard screenshot:** _Add screenshot here._
-
-
 ## What Is Included
 
 - `Spine-Saver-ML/` contains the Python posture pipeline, the real-time UDP listener, and the ESP8266 firmware sketch.
